@@ -1,0 +1,54 @@
+{
+    "name": "moe/laravel-foundation",
+    "description": "MOE Application Foundation — meta-package that composes Core, Settings, Profiles, Auth, and provides shared middleware & traits",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "MindOfEmanizer"
+        }
+    ],
+    "keywords": ["laravel", "foundation", "moe", "middleware", "account"],
+    "autoload": {
+        "psr-4": {
+            "Moe\\Foundation\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Moe\\Foundation\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "moe/laravel-core": "*",
+        "moe/laravel-settings": "*",
+        "moe/laravel-profiles": "*",
+        "moe/laravel-auth": "*"
+    },
+    "suggest": {
+        "moe/laravel-image-pipeline": "Required for avatar upload and image processing",
+        "moe/laravel-identifiers": "Required for automatic slug/ID generation",
+        "moe/laravel-commerce": "Required for e-commerce features"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0",
+        "phpunit/phpunit": "^10.5"
+    },
+    "repositories": [
+        {"type": "path", "url": "../MOE-Laravel-Core"},
+        {"type": "path", "url": "../MOE-Laravel-Settings"},
+        {"type": "path", "url": "../MOE-Laravel-Profiles"},
+        {"type": "path", "url": "../MOE-Laravel-Auth"}
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Moe\\Foundation\\MoeFoundationServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
