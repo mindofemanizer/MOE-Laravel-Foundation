@@ -54,7 +54,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
             });
         }
 
-        $this->loadMigrationsFrom(realpath(__DIR__ . '/../../MOE-Laravel-Settings/database/migrations'));
-        $this->loadMigrationsFrom(realpath(__DIR__ . '/../../MOE-Laravel-Profiles/database/migrations'));
+        $this->loadMigrationsFrom(realpath(__DIR__ . '/../vendor/moe/laravel-settings/database/migrations'));
+        $this->loadMigrationsFrom(realpath(__DIR__ . '/../vendor/moe/laravel-profiles/database/migrations'));
     }
 }

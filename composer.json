@@ -22,10 +22,10 @@
     "require": {
         "php": "^8.2",
         "illuminate/support": "^11.0|^12.0|^13.0",
-        "moe/laravel-core": "*",
-        "moe/laravel-settings": "*",
-        "moe/laravel-profiles": "*",
-        "moe/laravel-auth": "*"
+        "moe/laravel-core": "dev-main",
+        "moe/laravel-settings": "dev-main",
+        "moe/laravel-profiles": "dev-main",
+        "moe/laravel-auth": "dev-main"
     },
     "suggest": {
         "moe/laravel-image-pipeline": "Required for avatar upload and image processing",
@@ -37,10 +37,10 @@
         "phpunit/phpunit": "^10.5"
     },
     "repositories": [
-        {"type": "path", "url": "../MOE-Laravel-Core"},
-        {"type": "path", "url": "../MOE-Laravel-Settings"},
-        {"type": "path", "url": "../MOE-Laravel-Profiles"},
-        {"type": "path", "url": "../MOE-Laravel-Auth"}
+        {"type": "vcs", "url": "https://github.com/mindofemanizer/MOE-Laravel-Core"},
+        {"type": "vcs", "url": "https://github.com/mindofemanizer/MOE-Laravel-Settings"},
+        {"type": "vcs", "url": "https://github.com/mindofemanizer/MOE-Laravel-Profiles"},
+        {"type": "vcs", "url": "https://github.com/mindofemanizer/MOE-Laravel-Auth"}
     ],
     "extra": {
         "laravel": {
