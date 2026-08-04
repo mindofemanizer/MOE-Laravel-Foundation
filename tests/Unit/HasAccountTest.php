@@ -1,81 +1,63 @@
 <?php
 
-namespace Moe\Foundation\Tests\Unit;
-
 use Illuminate\Support\Facades\Hash;
-use Moe\Foundation\Tests\TestCase;
 use Moe\Foundation\Tests\User;
-use Moe\Profiles\Facades\Profile;
 
-class HasAccountTest extends TestCase
-{
-    private User $user;
+beforeEach(function () {
+    $this->user = User::create([
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'password' => Hash::make('secret'),
+    ]);
+});
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+it('gets and sets profile', function () {
+    $this->user->setProfile('bio', 'Hello from trait');
 
-        $this->user = User::create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-            'password' => Hash::make('secret'),
-        ]);
-    }
+    expect($this->user->getProfile('bio'))->toBe('Hello from trait');
+});
 
-    public function test_get_and_set_profile(): void
-    {
-        $this->user->setProfile('bio', 'Hello from trait');
+it('get display name falls back to name', function () {
+    expect($this->user->getDisplayName())->toBe('Test User');
 
-        $this->assertSame('Hello from trait', $this->user->getProfile('bio'));
-    }
+    $this->user->setProfile('display_name', 'Display Name');
 
-    public function test_get_display_name_falls_back_to_name(): void
-    {
-        $this->assertSame('Test User', $this->user->getDisplayName());
+    expect($this->user->getDisplayName())->toBe('Display Name');
+});
 
-        $this->user->setProfile('display_name', 'Display Name');
+it('gets avatar url', function () {
+    expect($this->user->getAvatarUrl())->toBeNull();
 
-        $this->assertSame('Display Name', $this->user->getDisplayName());
-    }
+    $this->user->setProfile('avatar_url', 'https://example.com/avatar.jpg');
 
-    public function test_get_avatar_url(): void
-    {
-        $this->assertNull($this->user->getAvatarUrl());
+    expect($this->user->getAvatarUrl())->toBe('https://example.com/avatar.jpg');
+});
 
-        $this->user->setProfile('avatar_url', 'https://example.com/avatar.jpg');
+it('gets bio', function () {
+    expect($this->user->getBio())->toBeNull();
 
-        $this->assertSame('https://example.com/avatar.jpg', $this->user->getAvatarUrl());
-    }
+    $this->user->setProfile('bio', 'My bio');
 
-    public function test_get_bio(): void
-    {
-        $this->assertNull($this->user->getBio());
+    expect($this->user->getBio())->toBe('My bio');
+});
 
-        $this->user->setProfile('bio', 'My bio');
+it('gets all profiles', function () {
+    $this->user->setProfile('bio', 'Hi');
+    $this->user->setProfile('display_name', 'Display');
 
-        $this->assertSame('My bio', $this->user->getBio());
-    }
+    $all = $this->user->getAllProfiles();
 
-    public function test_get_all_profiles(): void
-    {
-        $this->user->setProfile('bio', 'Hi');
-        $this->user->setProfile('display_name', 'Display');
+    expect($all)->toHaveCount(2);
+    expect($all['bio'])->toBe('Hi');
+    expect($all['display_name'])->toBe('Display');
+});
 
-        $all = $this->user->getAllProfiles();
+it('has and forgets profile', function () {
+    $this->user->setProfile('temp', 'value');
 
-        $this->assertCount(2, $all);
-        $this->assertSame('Hi', $all['bio']);
-        $this->assertSame('Display', $all['display_name']);
-    }
+    expect($this->user->hasProfile('temp'))->toBeTrue();
 
-    public function test_has_and_forget_profile(): void
-    {
-        $this->user->setProfile('temp', 'value');
+    $this->user->forgetProfile('temp');
 
-        $this->assertTrue($this->user->hasProfile('temp'));
-
-        $this->user->forgetProfile('temp');
-
-        $this->assertFalse($this->user->hasProfile('temp'));
-    }
-}
+    expect($this->user->hasProfile('temp'))->toBeFalse();
+});
