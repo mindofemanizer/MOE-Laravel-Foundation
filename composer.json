@@ -1,4 +1,4 @@
-﻿{
+{
     "name":  "moe/laravel-foundation",
     "description":  "MOE Application Foundation â€” meta-package that composes Core, Settings, Profiles, Auth, and provides shared middleware \u0026 traits",
     "type":  "library",
