@@ -5,7 +5,7 @@ Meta-package fondasi ekosistem MOE: menggabungkan Core, Settings, Profiles, dan 
 ## Instalasi
 
 ```bash
-composer require moe/laravel-foundation:dev-main-main
+composer require moe/laravel-foundation:dev-main
 ```
 
 Publish config:
