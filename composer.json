@@ -1,87 +1,89 @@
 {
-    "name":  "moe/laravel-foundation",
-    "description":  "MOE Application Foundation â€” meta-package that composes Core, Settings, Profiles, Auth, and provides shared middleware \u0026 traits",
-    "type":  "library",
-    "license":  "MIT",
-    "keywords":  [
-                     "laravel",
-                     "foundation",
-                     "moe",
-                     "middleware",
-                     "account"
-                 ],
-    "authors":  [
-                    {
-                        "name":  "MindOfEmanizer",
-                        "email":  "mindofemanizer@users.noreply.github.com"
-                    }
-                ],
-    "support":  {
-                    "issues":  "https://github.com/mindofemanizer/MOE-Laravel-Foundation/issues",
-                    "source":  "https://github.com/mindofemanizer/MOE-Laravel-Foundation"
-                },
-    "require":  {
-                    "php":  "^8.2",
-                    "illuminate/support":  "^11.0|^12.0|^13.0",
-                    "moe/laravel-core":  "^1.0.0",
-                    "moe/laravel-settings":  "^1.0.0",
-                    "moe/laravel-profiles":  "^1.0.0",
-                    "moe/laravel-auth":  "^1.0.0"
-                },
-    "require-dev":  {
-                        "orchestra/testbench":  "^9.0",
-                        "pestphp/pest":  "^3.0"
-                    },
-    "autoload":  {
-                     "psr-4":  {
-                                   "Moe\\Foundation\\":  "src/"
-                               }
-                 },
-    "autoload-dev":  {
-                         "psr-4":  {
-                                       "Moe\\Foundation\\Tests\\":  "tests/"
-                                   }
-                     },
-    "suggest":  {
-                    "moe/laravel-image-pipeline":  "Required for avatar upload and image processing",
-                    "moe/laravel-identifiers":  "Required for automatic slug/ID generation",
-                    "moe/laravel-commerce":  "Required for e-commerce features"
-                },
-    "scripts":  {
-                    "test":  "pest",
-                    "test-coverage":  "pest --coverage"
-                },
-    "repositories":  [
-                         {
-                             "type":  "vcs",
-                             "url":  "https://github.com/mindofemanizer/MOE-Laravel-Core"
-                         },
-                         {
-                             "type":  "vcs",
-                             "url":  "https://github.com/mindofemanizer/MOE-Laravel-Settings"
-                         },
-                         {
-                             "type":  "vcs",
-                             "url":  "https://github.com/mindofemanizer/MOE-Laravel-Profiles"
-                         },
-                         {
-                             "type":  "vcs",
-                             "url":  "https://github.com/mindofemanizer/MOE-Laravel-Auth"
-                         }
-                     ],
-    "extra":  {
-                  "laravel":  {
-                                  "providers":  [
-                                                    "Moe\\Foundation\\MoeFoundationServiceProvider"
-                                                ]
-                              }
-              },
-    "config":  {
-                   "sort-packages":  true,
-                   "allow-plugins":  {
-                                         "pestphp/pest-plugin":  true
-                                     }
-               },
-    "minimum-stability":  "dev",
-    "prefer-stable":  true
+    "name": "moe/laravel-foundation",
+    "description": "MOE Application Foundation — meta-package that composes Core, Settings, Profiles, Auth, and provides shared middleware & traits",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "foundation",
+        "moe",
+        "middleware",
+        "account"
+    ],
+    "authors": [
+        {
+            "name": "MindOfEmanizer",
+            "email": "mindofemanizer@users.noreply.github.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/mindofemanizer/MOE-Laravel-Foundation/issues",
+        "source": "https://github.com/mindofemanizer/MOE-Laravel-Foundation"
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+        "moe/laravel-core": "^1.0.0",
+        "moe/laravel-settings": "^1.0.0",
+        "moe/laravel-profiles": "^1.0.0",
+        "moe/laravel-auth": "^1.0.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "pestphp/pest": "^3.0",
+        "larastan/larastan": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Moe\\Foundation\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Moe\\Foundation\\Tests\\": "tests/"
+        }
+    },
+    "suggest": {
+        "moe/laravel-image-pipeline": "Required for avatar upload and image processing",
+        "moe/laravel-identifiers": "Required for automatic slug/ID generation",
+        "moe/laravel-commerce": "Required for e-commerce features"
+    },
+    "scripts": {
+        "test": "pest",
+        "test-coverage": "pest --coverage",
+        "analyse": "phpstan analyse"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/mindofemanizer/MOE-Laravel-Core"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/mindofemanizer/MOE-Laravel-Settings"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/mindofemanizer/MOE-Laravel-Profiles"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/mindofemanizer/MOE-Laravel-Auth"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Moe\\Foundation\\MoeFoundationServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

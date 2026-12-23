@@ -1,4 +1,4 @@
-﻿# MOE-Laravel-Foundation
+# MOE-Laravel-Foundation
 
 Meta-package fondasi ekosistem MOE: menggabungkan Core, Settings, Profiles, dan Auth dalam satu dependensi, plus middleware dan trait umum aplikasi.
 
@@ -14,7 +14,7 @@ Publish config:
 php artisan vendor:publish --provider="Moe\Foundation\MoeFoundationServiceProvider" --tag=moe-foundation-config
 ```
 
-Package ini tidak memiliki migrasi sendiri â€” jalankan migrasi dari package yang dibundel (Settings, Profiles, Auth).
+Package ini tidak memiliki migrasi sendiri — jalankan migrasi dari package yang dibundel (Settings, Profiles, Auth).
 
 ## Yang Termasuk
 
